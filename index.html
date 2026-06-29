@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitacion loca</title>
+    <!-- Usamos una fuente bonita y limpia de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            background-color: #800020; /* Color bordó */
+            color: #fff9e6; /* Color crema/blanco suave */
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; /* Evita scrollbars cuando los botones se muevan */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .section {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .section.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        h1, h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: #fff9e6;
+            color: #800020;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background-color: #ffecd2;
+        }
+
+        /* Estilo especial para el botón escurridizo */
+        #btn-no-q2 {
+            transition: left 0.25s ease-out, top 0.25s ease-out;
+        }
+
+        /* Modal (Mensaje Festivo Final) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s;
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #fff9e6;
+            color: #800020;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .minecraft-text {
+            color: #55ff55;
+            text-shadow: 2px 2px 0px #000;
+            font-family: monospace;
+            font-size: 1.1rem;
+            background: rgba(0,0,0,0.5);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Estilos específicos para la gran lista de nombres de la Pregunta 1 */
+        #q1-buttons {
+            max-height: 55vh; /* Ocupa hasta la mitad de la pantalla */
+            overflow-y: auto; /* Agrega scroll si son muchos */
+            gap: 10px;
+            padding: 10px;
+            justify-content: center;
+            align-content: flex-start;
+        }
+        
+        /* Estilizamos la barrita de scroll para que combine */
+        #q1-buttons::-webkit-scrollbar {
+            width: 8px;
+        }
+        #q1-buttons::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        #q1-buttons::-webkit-scrollbar-thumb {
+            background: #fff9e6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pregunta 1 -->
+    <div id="q1" class="section active" style="max-width: 800px;">
+        <h2>¿Cómo se llama el loro azul que tenemos?</h2>
+        <div id="q1-buttons" class="buttons-container">
+            <!-- Los botones se generarán y ordenarán automáticamente desde JavaScript -->
+        </div>
+    </div>
+
+    <!-- Pregunta 2 -->
+    <div id="q2" class="section">
+        <h2>¿Me amas?</h2>
+        <div class="buttons-container">
+            <button class="btn" onclick="nextSection('q3')">¡Sí!</button>
+            <button id="btn-no-q2" class="btn">No</button>
+        </div>
+    </div>
+
+    <!-- Pregunta 3 -->
+    <div id="q3" class="section">
+        <h2>¿Segura?</h2>
+        <div id="q3-buttons" class="buttons-container">
+            <button class="btn" onclick="nextSection('final-section')">Sí</button>
+            <button id="btn-no-q3" class="btn">No</button>
+        </div>
+    </div>
+
+    <!-- Sección Final -->
+    <div id="final-section" class="section">
+        <h1>Ufff menos mal</h1>
+        <p>Te amoooooooooo . <br><br>
+        Es mi honor invitarte oficialmente a jugar a nuestro servidor de Minecraft hoy Lunes 6 de julio de 2026 por la noche.</p>
+        <button class="btn" style="font-size: 1.5rem; padding: 20px 40px; background-color: #ffd700;" onclick="showModal()">Aceptar invitación⛏️</button>
+    </div>
+
+    <!-- Modal Festivo -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>¡Invitación Aceptada!</h3>
+            <p class="minecraft-text">Logro desbloqueado: <br> "La gorda fiambre juega con el chueco"</p>
+            <p>Te amo gordaaaaaaaaaa</p>
+            <button class="btn" onclick="closeModal()">Cerrar </button>
+        </div>
+    </div>
+
+    <script>
+        // Función para cambiar de sección
+        function nextSection(nextId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // Mostrar la nueva sección
+            document.getElementById(nextId).classList.add('active');
+
+            // Ocultar el botón "No" flotante al avanzar de la pregunta 2
+            if (nextId !== 'q2') {
+                const btnNoQ2 = document.getElementById('btn-no-q2');
+                if (btnNoQ2) {
+                    btnNoQ2.style.display = 'none';
+                }
+            }
+
+            // Limpiar los botones flotantes "Sí" de la pregunta 3 al avanzar
+            if (nextId !== 'q3') {
+                document.querySelectorAll('.dinamico-si').forEach(b => b.remove());
+            }
+        }
+
+        // Lógica Pregunta 1: Generar la grilla de nombres ordenados alfabéticamente
+        const q1Buttons = document.getElementById('q1-buttons');
+        const diminutivos = [
+            "Manuelito", "Pajarito", "Azulito", "Lorito", "Piquito", "Plumita",
+            "Chiquito", "Bebito", "Bonitillo", "Juanito", "Pedrito", "Luisito",
+            "Carlitos", "Josesito", "Pablito", "Jorgito", "Miguelito", "Raulito",
+            "Ramoncito", "Dieguito", "Andresito", "Arturito", "Paquito", "Fernandito",
+            "Eduardito", "Alejandrito", "Ricardito", "Tomasito", "Mateito", "Lucasito",
+            "Santiaguito", "Tiaguito", "Bautistita", "Benjamincito", "Joaquincito", "Gaelito",
+            "Brunito", "Simonito", "Felipito", "Vicencito", "Renatito", "Bastiancito",
+            "Maximilianito", "Emilianito", "Tadeito", "Cirocito", "Leonelito", "Dantito",
+            "Ianito", "Noahcito", "Milonito", "Teito", "Amaderito", "Giannito", "Ikerito", "Pipoquito",
+            "Manuel Jr.", "Lori" // Incluimos a Manuel Jr. y a la respuesta correcta aquí
+        ];
+
+        // Magia: Ordenamos la lista de la A a la Z
+        diminutivos.sort();
+
+        // Creamos cada botón y lo agregamos a la grilla
+        diminutivos.forEach(nombre => {
+            const newBtn = document.createElement('button');
+            newBtn.classList.add('btn');
+            newBtn.innerText = nombre;
+            
+            // Ajustamos el tamaño para que se vea bien como una lista de opciones
+            newBtn.style.padding = '8px 15px';
+            newBtn.style.fontSize = '1.1rem';
+            newBtn.style.margin = '2px';
+
+            if (nombre === "Lori") {
+                // Si es Lori, avanza a la siguiente pregunta
+                newBtn.onclick = () => nextSection('q2');
+            } else {
+                // Si elige cualquiera de los incorrectos, el botón desaparece avergonzado
+                newBtn.onclick = () => {
+                    newBtn.innerText = "¡Falso!";
+                    newBtn.style.backgroundColor = "#ff9999"; 
+                    newBtn.style.transform = "scale(0.8)";
+                    setTimeout(() => newBtn.style.display = 'none', 400);
+                };
+            }
+            
+            q1Buttons.appendChild(newBtn);
+        });
+
+        // Lógica Pregunta 2: El botón "No" se escapa un poco huyendo del cursor
+        const btnNoQ2 = document.getElementById('btn-no-q2');
+        
+        const fleeButton = (e) => {
+            // Solo actuar si estamos en la pregunta 2 activa
+            if (!document.getElementById('q2').classList.contains('active')) return;
+
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            
+            if (clientX === undefined || clientY === undefined) return;
+
+            // Fijar posición inicial SOLO cuando el cursor se acerca, moviéndolo al body
+            // Esto evita que herede las coordenadas alteradas del 'transform' de su contenedor
+            if (btnNoQ2.style.position !== 'fixed') {
+                const initialRect = btnNoQ2.getBoundingClientRect();
+                
+                // Mantenemos el tamaño y lo clavamos en las coordenadas exactas de la pantalla
+                btnNoQ2.style.width = `${initialRect.width}px`;
+                btnNoQ2.style.height = `${initialRect.height}px`;
+                btnNoQ2.style.left = `${initialRect.left}px`;
+                btnNoQ2.style.top = `${initialRect.top}px`;
+                btnNoQ2.style.position = 'fixed';
+                btnNoQ2.style.zIndex = '9999';
+                
+                // Al sacarlo de .section, resolvemos el bug del salto abrupto
+                document.body.appendChild(btnNoQ2);
+                
+                // Forzar al navegador a leer la posición antes de animar (reflow)
+                btnNoQ2.offsetHeight; 
+            }
+
+            const rect = btnNoQ2.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            // Vector desde el cursor hacia el botón
+            const deltaX = btnCenterX - clientX;
+            const deltaY = btnCenterY - clientY;
+            const dist = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            
+            // Aumenté el radio a 100px para que huya un poco antes
+            if (dist < 100) {
+                const pushDist = 120; // Cuánto se aleja en cada movimiento suave
+                let moveX = dist === 0 ? (Math.random() - 0.5) * pushDist : (deltaX / dist) * pushDist;
+                let moveY = dist === 0 ? (Math.random() - 0.5) * pushDist : (deltaY / dist) * pushDist;
+
+                let newLeft = rect.left + moveX;
+                let newTop = rect.top + moveY;
+
+                // Mantener dentro de los bordes de la pantalla (agregué matemática para que rebote si lo acorralan)
+                const maxX = window.innerWidth - rect.width - 20;
+                const maxY = window.innerHeight - rect.height - 20;
+                
+                if (newLeft < 20) newLeft = 20 + Math.random() * pushDist;
+                if (newLeft > maxX) newLeft = maxX - Math.random() * pushDist;
+                if (newTop < 20) newTop = 20 + Math.random() * pushDist;
+                if (newTop > maxY) newTop = maxY - Math.random() * pushDist;
+
+                btnNoQ2.style.left = `${newLeft}px`;
+                btnNoQ2.style.top = `${newTop}px`;
+            }
+        };
+
+        // Escuchamos el movimiento en todo el documento para empujarlo antes de tocarlo
+        document.addEventListener('mousemove', fleeButton);
+        btnNoQ2.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita el clic fácil en móviles
+            fleeButton({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY });
+        });
+
+        // Lógica Pregunta 3: El botón "No" genera más opciones de "Sí" aleatorias
+        const btnNoQ3 = document.getElementById('btn-no-q3');
+        const q3Container = document.getElementById('q3-buttons');
+        
+        btnNoQ3.addEventListener('click', () => {
+            // Genera 3 botones "Sí" dinámicos en lugares aleatorios de la pantalla
+            for(let i = 0; i < 3; i++) {
+                const newBtn = document.createElement('button');
+                newBtn.classList.add('btn');
+                newBtn.innerText = 'Sí'; 
+                
+                newBtn.style.position = 'fixed';
+                const maxX = window.innerWidth - 180; 
+                const maxY = window.innerHeight - 80; 
+                
+                newBtn.style.left = `${Math.max(10, Math.floor(Math.random() * maxX))}px`;
+                newBtn.style.top = `${Math.max(10, Math.floor(Math.random() * maxY))}px`;
+                newBtn.style.zIndex = '50';
+
+                // Al hacer clic en cualquiera de estos nuevos "Sí"
+                newBtn.onclick = () => {
+                    document.querySelectorAll('.dinamico-si').forEach(b => b.remove());
+                    nextSection('final-section');
+                };
+                newBtn.classList.add('dinamico-si'); 
+                
+                document.body.appendChild(newBtn);
+            }
+        });
+
+        // Lógica del Modal Final
+        function showModal() {
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
